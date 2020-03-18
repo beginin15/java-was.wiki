@@ -38,3 +38,43 @@
   - 서버에서 쿠키에 만료시간을 0으로 주면 될듯.
   - 쿠키에 세션이 담겨져서 가니까.
 
+### 2,3,4 step
+
+- BufferedReader.readLine() 은 `\r\n`를 기준으로 그 전까지의 문자열을 읽어서 반환한다.
+- 즉 `\r\n`이 표시 되지 않음.
+
+#### Content-Type Header
+
+- 기본적으로 Html data를 server에 보내는 3가지 방법 `mutipart/form-data`, `x-www-form-urlencoded` , `application/json`
+- 헤더에 선언된 대로, request body에서 encoding되어 보내지는 듯.
+
+
+
+##### application/json
+
+- header에 명시해주면 body에 담긴 data는 json타입이라고 서버에 알려주는 방식
+
+- json Type
+
+  ![](https://i.stack.imgur.com/LvvXi.jpg)
+
+
+
+##### x-www-form-urlencoded
+
+- 일반적으로 서버로 요청할 때 사용하는 방식
+- 키와 값을 `=` 로 연결하고, `&` 를 통해서 여러 쌍의 키,값들을 묶는다
+- 예시 : `say=Hi&to=Mom`
+
+
+
+##### form-data
+
+- 보통 이미지나 오디오 파일들을 보낼 때 사용하는 방식
+- 하나의 덩어리로 데이터가 전송됨.
+
+
+
+##### 참고
+
+- https://medium.com/@rajajawahar77/content-type-x-www-form-urlencoded-form-data-and-json-e17c15926c69
